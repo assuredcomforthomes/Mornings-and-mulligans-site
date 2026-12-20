@@ -3,8 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N73QGZ4W');</script>
+<!-- End Google Tag Manager -->
+<script>
+(function () {
+  try {
+    var campaign = (new URLSearchParams(window.location.search).get('utm_campaign') || '').toLowerCase();
+    if (campaign === 'mulligan10golf') sessionStorage.setItem('mm_mulligan10_ad', '1');
+    if (sessionStorage.getItem('mm_mulligan10_ad') === '1') document.documentElement.classList.add('mm-mulligan10-ad');
+  } catch (err) {}
+})();
+</script>
 <title>Golf-Included Rental on Callawassie Island, SC | Mornings & Mulligans</title>
-<meta name="description" content="3BR golf-included townhouse on Callawassie Island, SC: 2 free rounds of Tom Fazio golf a day, pools, bikes, tennis. Near Hilton Head & Beaufort. Book direct.">
+<meta name="description" content="3BR golf-included vacation rental on Callawassie Island, SC: 2 named guests each get 1 complimentary round of Tom Fazio golf per day, pools, bikes, tennis. Near Hilton Head and Beaufort. Book direct.">
 <meta name="keywords" content="Callawassie Island vacation rental, golf vacation rental South Carolina, Beaufort SC vacation rental, Hilton Head golf rental, Parris Island graduation lodging, Lowcountry golf getaway">
 <meta name="author" content="Lee & Kristina, Assured Comfort Homes">
 <link rel="canonical" href="https://morningsandmulligans.com/">
@@ -24,7 +40,7 @@
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Golf-Included Rental on Callawassie Island, SC">
-<meta property="og:description" content="3BR townhouse overlooking the pond and 9th tee. 2 complimentary rounds of championship golf per day. Book direct.">
+<meta property="og:description" content="3BR vacation rental overlooking the pond and 9th tee. 2 named guests each get 1 complimentary round of championship golf per day. Book direct.">
 <meta property="og:image" content="https://morningsandmulligans.com/img/og-hero.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -34,14 +50,31 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Golf-Included Rental on Callawassie Island, SC">
-<meta name="twitter:description" content="2 complimentary rounds of championship golf per day, included in your stay. Book direct with the owners who manage every stay.">
+<meta name="twitter:description" content="2 named guests each get 1 complimentary round of championship golf per day, included in your stay. Book direct with the owners who manage every stay.">
 <meta name="twitter:image" content="https://morningsandmulligans.com/img/og-hero.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.hsptb.com">
 <link rel="preload" as="image" href="/img/golf-course-live-oaks.webp" fetchpriority="high">
-<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/style.css?v=20261220">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1090911046843241');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1090911046843241&ev=PageView&noscript=1"
+alt=""></noscript>
+<!-- End Meta Pixel Code -->
 
 <script type="application/ld+json">
 {
@@ -51,7 +84,7 @@
   "identifier": "1844610",
   "name": "Mornings & Mulligans",
   "url": "https://morningsandmulligans.com/",
-  "description": "A 3-bedroom Lowcountry townhouse on Callawassie Island, SC overlooking the pond and the 9th tee, with 2 complimentary rounds of championship Tom Fazio golf per day included in every stay.",
+  "description": "A 3-bedroom Lowcountry townhouse vacation rental on Callawassie Island, SC overlooking the pond and the 9th tee, with 2 named guests each receiving 1 complimentary round of championship Tom Fazio golf per day.",
   "image": [
     "https://morningsandmulligans.com/img/og-hero.jpg",
     "https://morningsandmulligans.com/img/deck-sweet-tea-golfers.webp",
@@ -85,7 +118,7 @@
       { "@type": "BedDetails", "typeOfBed": "Twin", "numberOfBeds": 2 }
     ],
     "amenityFeature": [
-      { "@type": "LocationFeatureSpecification", "name": "Complimentary golf (2 rounds per day)", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Complimentary golf (2 named guests, 1 round each per day)", "value": true },
       { "@type": "LocationFeatureSpecification", "name": "Two heated and cooled swimming pools", "value": true },
       { "@type": "LocationFeatureSpecification", "name": "Tennis courts", "value": true },
       { "@type": "LocationFeatureSpecification", "name": "Pickleball courts", "value": true },
@@ -124,18 +157,22 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "Is golf really included?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every stay includes 2 complimentary rounds of championship golf per day for two golfers, worth about $250 a day. The course is closed Mondays. Club rentals are available at the pro shop." } },
+    { "@type": "Question", "name": "Is golf really included?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. 2 named guests per stay each receive 1 complimentary round of golf per day, with cart included. The course is closed Mondays. Named golfers stay the same for the whole stay and cannot be swapped mid-stay. Additional golfers can play for $125 per round, paid at the clubhouse. Tee times are booked through the Pro Shop about 2 weeks ahead." } },
     { "@type": "Question", "name": "Where is Mornings & Mulligans, and how far is Hilton Head?", "acceptedAnswer": { "@type": "Answer", "text": "It's on Callawassie Island, a gated community near Okatie, SC, between Bluffton and Beaufort. Bluffton and Parris Island are about 30 minutes away, downtown Beaufort is under 30, Hilton Head Island and Savannah are under an hour, and Charleston is under 90 minutes." } },
     { "@type": "Question", "name": "How many people does it sleep?", "acceptedAnswer": { "@type": "Answer", "text": "Up to 6 guests across three bedrooms: a primary suite with a king bed, a queen room and a twin room, plus 2 full bathrooms." } },
     { "@type": "Question", "name": "Is this a standalone house?", "acceptedAnswer": { "@type": "Answer", "text": "It's a townhouse: one side of a well-insulated duplex with its own entrance, deck and driveway. You'll have the entire home except the garage and one locked owner's closet." } },
     { "@type": "Question", "name": "How does pricing work for 5 or 6 guests?", "acceptedAnswer": { "@type": "Answer", "text": "The nightly rate covers up to 4 guests. For 5 or 6, there's an extra $20 per guest per night, added automatically at booking." } },
     { "@type": "Question", "name": "What's the minimum age and are pets allowed?", "acceptedAnswer": { "@type": "Answer", "text": "The booking guest must be at least 25. Pets, smoking and events aren't permitted. Kids and infants are welcome." } },
-    { "@type": "Question", "name": "How does check-in work?", "acceptedAnswer": { "@type": "Answer", "text": "Before arrival you'll complete a short online check-in (rental agreement and ID) through our Happy Guest portal — no app required. Your door code arrives the day before check-in, and your stay includes damage protection in place of a traditional security deposit." } }
+    { "@type": "Question", "name": "How does check-in work?", "acceptedAnswer": { "@type": "Answer", "text": "Before arrival you'll complete a short online check-in (rental agreement and ID) through our Happy Guest portal. No app required. Your door code arrives the day before check-in, and your stay includes damage protection in place of a traditional security deposit." } }
   ]
 }
 </script>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N73QGZ4W"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <nav class="nav">
   <div class="wrap">
@@ -159,11 +196,12 @@
     <div class="wrap">
       <span class="rating-chip">★ 4.94 from 35 guest reviews · Callawassie Island, South Carolina</span>
       <h1>Mornings & Mulligans: golf-included vacation rental on Callawassie Island, SC</h1>
-      <p class="sub">A 3-bedroom Lowcountry townhouse overlooking the pond and the 9th tee, with 2 complimentary rounds of championship golf per day included in your stay.</p>
+      <p class="sub">A 3-bedroom Lowcountry vacation rental overlooking the pond and the 9th tee, with 2 named guests each receiving 1 complimentary round of championship golf per day.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="#book">Check availability</a>
         <a class="btn btn-ghost" href="#gallery">See the photos</a>
       </div>
+      <p class="mulligan10-callout" hidden>Book direct for 3+ nights and save 10% with code MULLIGAN10.</p>
     </div>
   </div>
 </header>
@@ -184,7 +222,7 @@
       <h2>The quiet side of the Lowcountry, with a tee sheet.</h2>
       <p class="lede">Callawassie is a gated island community near Okatie, between Bluffton and Beaufort and under an hour from Hilton Head, reached by a causeway over the marsh. Mornings &amp; Mulligans is a golf-included vacation rental that sits right on the course.</p>
       <p>Mornings start in the sunroom, coffee in hand, watching herons work the pond and the first groups come through the 9th tee. Afternoons split off: a round on the Fazio course, a swim at one of the two club pools, a bike ride under live oaks and Spanish moss. Evenings end back on the deck as the light goes gold over the water.</p>
-      <p>It's built for golf trips with friends, families visiting a new Marine at Parris Island, and anyone who wants a few slow days somewhere beautiful. The kitchen is stocked, the beds are good, and the TV is optional &mdash; one guest told us they never turned it on all week.</p>
+      <p>It's built for golf trips with friends, families visiting a new Marine at Parris Island, and anyone who wants a few slow days somewhere beautiful. The kitchen is stocked, the beds are good, and the TV is optional. One guest told us they never turned it on all week.</p>
       <div class="drive-strip">
         <div class="d"><div class="t">2 min</div><div class="l">Clubhouse, pool &amp; pro shop</div></div>
         <div class="d"><div class="t">30 min</div><div class="l">Bluffton &amp; Parris Island</div></div>
@@ -203,13 +241,18 @@
 <section class="section-deep" id="golf">
   <div class="wrap">
     <h2>Golf is part of the stay, not an add-on.</h2>
-    <p class="lede">Every stay includes 2 complimentary rounds per day at Callawassie Island Club's championship course, designed by Tom Fazio and named by Golf Digest among South Carolina's top courses (#27, 2021&ndash;22).</p>
+    <p class="lede">2 named guests per stay each receive 1 complimentary round of golf per day at Callawassie Island Club's championship course, designed by Tom Fazio and named by Golf Digest among South Carolina's top courses (#27, 2021&ndash;22).</p>
     <div class="scorecard">
       <h3>Your stay, on a scorecard</h3>
+      <div class="scorecard-offer">
+        <p class="kicker">Complimentary golf</p>
+        <p class="main">2 named guests, 1 round each per day</p>
+        <p class="detail">Cart included. Course closed Mondays.</p>
+      </div>
       <div class="scorecard-row">
         <span class="n">1</span>
-        <span><span class="label">Rounds included</span><br><span class="detail">For two golfers. The course is closed Mondays.</span></span>
-        <span class="val">2 / day</span>
+        <span><span class="label">Named golfers</span><br><span class="detail">The same 2 guests for the whole stay. No mid-stay swaps.</span></span>
+        <span class="val">2 guests</span>
       </div>
       <div class="scorecard-row">
         <span class="n">2</span>
@@ -228,15 +271,21 @@
       </div>
       <div class="scorecard-row">
         <span class="n">5</span>
-        <span><span class="label">Clubs</span><br><span class="detail">Rentals available at the pro shop</span></span>
-        <span class="val">Fly in light</span>
+        <span><span class="label">Extra golfers</span><br><span class="detail">Additional rounds are paid at the clubhouse</span></span>
+        <span class="val">$125 / round</span>
       </div>
       <div class="scorecard-row">
         <span class="n">6</span>
-        <span><span class="label">Your green fee</span><br><span class="detail">Everything on the island is yours to use</span></span>
-        <span class="val">$0</span>
+        <span><span class="label">Tee times</span><br><span class="detail">Book through the Pro Shop about 2 weeks ahead</span></span>
+        <span class="val">Pro Shop</span>
       </div>
     </div>
+    <ul class="golf-rules">
+      <li>2 named guests per stay each receive 1 complimentary round of golf per day (cart included; course closed Mondays).</li>
+      <li>Named golfers stay the same for the whole stay and cannot be swapped mid-stay.</li>
+      <li>Additional golfers can play for $125 per round (paid at the clubhouse).</li>
+      <li>Tee times are booked through the Pro Shop about 2 weeks ahead.</li>
+    </ul>
   </div>
 </section>
 
@@ -251,7 +300,7 @@
       </div>
       <div class="amenity-card">
         <img src="/img/kitchen-stainless-granite.webp" width="1100" height="825" alt="Galley kitchen with granite counters and stainless appliances" loading="lazy" decoding="async">
-        <div class="body"><h3>The kitchen</h3><p>Fully stocked with Keurig, blender, toaster and dishwasher &mdash; ready for a week of real cooking.</p></div>
+        <div class="body"><h3>The kitchen</h3><p>Fully stocked with Keurig, blender, toaster and dishwasher, ready for a week of real cooking.</p></div>
       </div>
       <div class="amenity-card">
         <img src="/img/living-room-leather-sofa.webp" width="1100" height="824" alt="Living room with leather sofa, 77-inch TV and sunlit water views" loading="lazy" decoding="async">
@@ -267,9 +316,9 @@
       <div>
         <h3>Play</h3>
         <ul>
-          <li>Tennis &amp; pickleball &mdash; four courts near the clubhouse</li>
-          <li>Free bikes &mdash; check out and ride the quiet roads</li>
-          <li>Fitness center &mdash; treadmills, ellipticals, rowers, weights</li>
+          <li>Tennis and pickleball: four courts near the clubhouse</li>
+          <li>Free bikes: check out and ride the quiet roads</li>
+          <li>Fitness center: treadmills, ellipticals, rowers, weights</li>
           <li>Golf carts welcome on the island</li>
         </ul>
       </div>
@@ -454,13 +503,14 @@
       <p class="lede">Same townhouse, same team, every time you stay.</p>
       <ul class="booking-perks">
         <li>Book directly with Lee &amp; Kristina, the owners who manage the property</li>
-        <li>Golf included: 2 complimentary rounds per day (course closed Mondays)</li>
+        <li>Golf included: 2 named guests each receive 1 complimentary round per day (cart included; course closed Mondays)</li>
         <li>Damage protection included, so there's no traditional security deposit</li>
         <li>Talk to us directly before and during your stay</li>
       </ul>
       <p class="booking-meta">Check-in after 4:00 PM &middot; Checkout by 10:00 AM &middot; Up to 6 guests</p>
     </div>
     <div id="booking-widget">
+      <p class="mulligan10-callout booking-callout" hidden>Enter code MULLIGAN10 at checkout for 10% off 3+ night stays (blackout dates apply).</p>
       <!-- Hospitable Direct booking widget -->
       <script
         src="https://cdn.hsptb.com/direct-booking-widget/widget-loader.prod.js"
@@ -489,7 +539,7 @@
     <h2>Questions, answered.</h2>
     <details class="faq-item">
       <summary>Is golf really included?<span></span></summary>
-      <div class="a">Yes. Every stay includes 2 complimentary rounds of championship golf per day for two golfers, worth about $250 a day. The course is closed Mondays. Club rentals are available at the pro shop.</div>
+      <div class="a">Yes. 2 named guests per stay each receive 1 complimentary round of golf per day (cart included; course closed Mondays). Named golfers stay the same for the whole stay and cannot be swapped mid-stay. Additional golfers can play for $125 per round (paid at the clubhouse). Tee times are booked through the Pro Shop about 2 weeks ahead. Club rentals are available at the pro shop.</div>
     </details>
     <details class="faq-item">
       <summary>Is this a standalone house?</summary>
@@ -513,7 +563,7 @@
     </details>
     <details class="faq-item">
       <summary>How does check-in work?</summary>
-      <div class="a">Before arrival you'll complete a short online check-in (rental agreement and ID) through our Happy Guest portal &mdash; no app required. Your door code arrives the day before check-in, and your stay includes damage protection in place of a traditional security deposit.</div>
+      <div class="a">Before arrival you'll complete a short online check-in (rental agreement and ID) through our Happy Guest portal. No app required. Your door code arrives the day before check-in, and your stay includes damage protection in place of a traditional security deposit.</div>
     </details>
   </div>
 </section>
@@ -540,6 +590,8 @@
   <img id="lightbox-img" src="" alt="">
 </div>
 
+<a class="sticky-book" href="#booking-widget">Check Availability</a>
+<script src="/js/site.js?v=20261220"></script>
 <script>
 (function(){
   var lb = document.getElementById('lightbox');
