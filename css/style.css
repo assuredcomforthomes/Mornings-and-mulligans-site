@@ -1,4 +1,4 @@
-/* Mornings & Mulligans — Lowcountry golf-coastal direct booking site */
+/* Mornings & Mulligans: Lowcountry golf-coastal direct booking site */
 
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600;700&display=swap');
 
@@ -81,6 +81,31 @@ p { margin: 0 0 1em; color: var(--ink-soft); }
 .hero .btn-ghost { border-color: rgba(255,255,255,.7); color: var(--white); }
 .hero .btn-ghost:hover { background: rgba(255,255,255,.15); }
 
+/* Ad-clicker discount callouts stay hidden unless this visit arrived from the campaign. */
+.mulligan10-callout,
+.mulligan10-callout[hidden] { display: none !important; }
+html.mm-mulligan10-ad .mulligan10-callout,
+html.mm-mulligan10-ad .mulligan10-callout[hidden] { display: block !important; }
+.hero .mulligan10-callout {
+  margin: 16px 0 0;
+  max-width: 46ch;
+  color: var(--white);
+  font-size: .95rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+.booking-callout,
+.booking .booking-callout {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  background: var(--sand);
+  color: var(--pine-dark);
+  border-left: 3px solid var(--brass);
+  border-radius: var(--radius);
+  font-size: .92rem;
+  font-weight: 600;
+}
+
 /* Facts strip */
 .facts { background: var(--pine-dark); color: var(--white); padding: 30px 0; }
 .facts .wrap { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; text-align: center; }
@@ -108,12 +133,46 @@ section.tight { padding: 48px 0; }
 /* Scorecard */
 .scorecard { background: var(--pine); color: var(--white); border-radius: 8px; padding: 36px; }
 .scorecard h3 { color: var(--white); font-size: 1.5rem; }
+.scorecard-offer {
+  margin: 8px 0 8px;
+  padding: 18px 20px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(201,163,95,.45);
+  border-radius: 6px;
+}
+.scorecard-offer .kicker {
+  margin: 0 0 6px;
+  color: var(--brass-light);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.scorecard-offer .main {
+  margin: 0 0 6px;
+  color: var(--white);
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  line-height: 1.2;
+}
+.scorecard-offer .detail { margin: 0; color: rgba(255,255,255,.78); font-size: .95rem; }
 .scorecard-row { display: grid; grid-template-columns: 28px 1fr auto; gap: 18px; align-items: start; padding: 16px 0; border-top: 1px solid rgba(255,255,255,.15); }
-.scorecard-row:first-of-type { border-top: none; }
 .scorecard-row .n { font-family: var(--serif); color: var(--brass-light); font-size: 1.1rem; }
 .scorecard-row .label { font-weight: 600; }
 .scorecard-row .detail { font-size: .88rem; color: rgba(255,255,255,.72); }
 .scorecard-row .val { font-family: var(--serif); font-size: 1.3rem; text-align: right; color: var(--brass-light); white-space: nowrap; }
+.golf-rules { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 10px; }
+.golf-rules li {
+  padding: 12px 14px 12px 36px;
+  position: relative;
+  background: var(--white);
+  border: 1px solid var(--sand-deep);
+  border-radius: var(--radius);
+  color: var(--ink);
+  font-size: .95rem;
+}
+.golf-rules li::before { content: '✓'; position: absolute; left: 14px; color: var(--brass); font-weight: 700; }
+.golf-rules-compact { margin-top: 18px; }
 
 /* Amenity grid */
 .amenity-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 36px; }
@@ -168,7 +227,10 @@ section.tight { padding: 48px 0; }
 /* Booking */
 .booking { background: var(--pine-dark); color: var(--white); }
 .booking h2 { color: var(--white); }
+.booking .lede, .booking p { color: rgba(255,255,255,.82); }
+section[id] { scroll-margin-top: 80px; }
 .booking .two-col { align-items: start; }
+#book, #booking-widget { scroll-margin-top: 80px; }
 #booking-widget { background: var(--white); border-radius: 8px; padding: 18px; min-height: 420px; color: var(--ink); }
 .booking-perks { list-style: none; padding: 0; margin: 24px 0; }
 .booking-perks li { padding: 10px 0; border-top: 1px solid rgba(255,255,255,.15); font-size: .96rem; }
@@ -205,6 +267,35 @@ footer .keywords { margin-top: 18px; font-size: .78rem; color: rgba(255,255,255,
 .lightbox img { max-width: 92vw; max-height: 86vh; object-fit: contain; }
 .lightbox button { position: absolute; top: 20px; right: 28px; background: none; border: 0; color: #fff; font-size: 2rem; cursor: pointer; }
 
+/* Mobile sticky booking CTA */
+.sticky-book { display: none; }
+@media (max-width: 768px) {
+  body { padding-bottom: 88px; }
+  .hero-content { padding-bottom: 108px; }
+  .sticky-book {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    z-index: 45;
+    min-height: 48px;
+    padding: 12px 18px;
+    background: var(--pine);
+    color: var(--white);
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    border-radius: var(--radius);
+    box-shadow: 0 8px 24px rgba(20,39,34,.28);
+  }
+  .sticky-book:hover { background: var(--pine-dark); color: var(--white); }
+  .sticky-book.is-away { display: none; }
+}
+
 @media (max-width: 880px) {
   .nav ul { display: none; }
   .two-col, .two-col.reverse { grid-template-columns: 1fr; gap: 28px; }
@@ -221,6 +312,12 @@ footer .keywords { margin-top: 18px; font-size: .78rem; color: rgba(255,255,255,
   .facts .wrap { grid-template-columns: repeat(2, 1fr); gap: 20px; }
   section { padding: 52px 0; }
   .hero img { height: 92vh; }
+  .scorecard { padding: 24px 18px; }
+  .scorecard-row { grid-template-columns: 22px 1fr; }
+  .scorecard-row .val { grid-column: 2; text-align: left; white-space: normal; }
+  .nav .wrap { height: auto; min-height: 64px; padding-top: 10px; padding-bottom: 10px; gap: 12px; }
+  .nav .brand { font-size: 1.02rem; }
+  .nav .btn { white-space: nowrap; padding: 10px 12px; font-size: .82rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
