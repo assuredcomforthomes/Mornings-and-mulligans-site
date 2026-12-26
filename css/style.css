@@ -260,6 +260,15 @@ footer { background: var(--pine-dark); color: rgba(255,255,255,.8); padding: 44p
 footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
 footer a { color: rgba(255,255,255,.8); }
 footer .keywords { margin-top: 18px; font-size: .78rem; color: rgba(255,255,255,.45); }
+footer .owner-note {
+  margin: 18px auto 0;
+  max-width: var(--max);
+  padding: 0 24px;
+  text-align: center;
+  font-size: .78rem;
+  color: rgba(255,255,255,.45);
+}
+footer .owner-note a { color: inherit; }
 
 /* Lightbox */
 .lightbox[hidden] { display: none !important; }
