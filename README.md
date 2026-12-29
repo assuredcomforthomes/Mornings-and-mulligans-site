@@ -12,6 +12,10 @@ Pages serves this repo directly (build command: none, output directory: `/`).
 - `css/style.css` — stylesheet
 - `img/` — photos (WebP) and social-share image
 - `_headers`, `robots.txt`, `sitemap.xml`, `favicon*` — site plumbing
+- `functions/`: Cloudflare Pages Functions for the Spring 2027 lead form and www-to-apex redirect
+
+## Spring 2027 lead form
+The homepage form posts to `/api/spring-lead`. That function forwards the lead to the Zapier webhook stored in the Pages secret `LEAD_WEBHOOK_URL`. Set that secret on the `morningsandmulligans` Pages project for Production and Preview. Do not put the webhook URL in client code.
 
 ## Updating the site
 Edit files directly and push to `main`. Cloudflare Pages redeploys
