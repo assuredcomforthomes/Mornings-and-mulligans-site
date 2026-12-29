@@ -81,11 +81,14 @@ p { margin: 0 0 1em; color: var(--ink-soft); }
 .hero .btn-ghost { border-color: rgba(255,255,255,.7); color: var(--white); }
 .hero .btn-ghost:hover { background: rgba(255,255,255,.15); }
 
-/* Ad-clicker discount callouts stay hidden unless this visit arrived from the campaign. */
+/* Ad-clicker discount callouts stay hidden unless this visit arrived from paid ads. */
 .mulligan10-callout,
 .mulligan10-callout[hidden] { display: none !important; }
 html.mm-mulligan10-ad .mulligan10-callout,
 html.mm-mulligan10-ad .mulligan10-callout[hidden] { display: block !important; }
+html.mm-mulligan10-ad .organic-only { display: none !important; }
+html.mm-mulligan10-ad .copy-code-btn,
+html.mm-mulligan10-ad .copy-code-btn[hidden] { display: inline-block !important; margin: 0 0 14px; }
 .hero .mulligan10-callout {
   margin: 16px 0 0;
   max-width: 46ch;
@@ -237,6 +240,28 @@ section[id] { scroll-margin-top: 80px; }
 .booking-perks li:first-child { border-top: none; }
 .booking-meta { font-size: .9rem; color: rgba(255,255,255,.75); margin-top: 18px; }
 
+/* Spring 2027 lead capture */
+.spring-lead { background: var(--sand); }
+.spring-lead-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: start; }
+.spring-benefits { list-style: none; padding: 0; margin: 24px 0; }
+.spring-benefits li { padding: 12px 0 12px 28px; position: relative; border-top: 1px solid var(--sand-deep); color: var(--ink); }
+.spring-benefits li:first-child { border-top: none; }
+.spring-benefits li::before { content: '✓'; position: absolute; left: 0; color: var(--brass); font-weight: 700; }
+.spring-note { font-size: .92rem; }
+.lead-form { background: var(--white); border: 1px solid var(--sand-deep); border-radius: 8px; padding: 24px; }
+.lead-form .field { margin: 0 0 14px; }
+.lead-form label { display: block; font-size: .88rem; font-weight: 600; color: var(--pine-dark); margin-bottom: 6px; }
+.lead-form input, .lead-form select {
+  width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--sand-deep);
+  border-radius: var(--radius); background: var(--white); color: var(--ink);
+}
+.lead-form .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.lead-form .hp { position: absolute; left: -9999px; height: 0; overflow: hidden; }
+.lead-form .form-status { margin: 12px 0 0; font-size: .92rem; }
+.lead-form .form-status.is-error { color: #8a2b2b; }
+.spring-thanks { background: var(--white); border: 1px solid var(--sand-deep); border-radius: 8px; padding: 24px; }
+.spring-thanks p { margin: 0; color: var(--ink); }
+
 /* Host */
 .host-block { display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap; }
 .host-block .txt { flex: 1 1 420px; }
@@ -307,7 +332,8 @@ footer .owner-note a { color: inherit; }
 
 @media (max-width: 880px) {
   .nav ul { display: none; }
-  .two-col, .two-col.reverse { grid-template-columns: 1fr; gap: 28px; }
+  .two-col, .two-col.reverse, .spring-lead-grid { grid-template-columns: 1fr; gap: 28px; }
+  .lead-form .row-2 { grid-template-columns: 1fr; }
   .two-col.reverse .figure { order: 0; }
   .facts .wrap { grid-template-columns: repeat(2, 1fr); }
   .amenity-grid, .room-grid, .review-grid, .nearby-grid, .amenity-groups { grid-template-columns: repeat(2, 1fr); }

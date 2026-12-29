@@ -3,6 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function () {
+  try {
+    if (location.hostname === 'www.morningsandmulligans.com') {
+      location.replace('https://morningsandmulligans.com' + location.pathname + location.search + location.hash);
+    }
+  } catch (err) {}
+})();
+</script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1090911046843241');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1090911046843241&ev=PageView&noscript=1"
+alt=""></noscript>
+<!-- End Meta Pixel Code -->
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -22,8 +48,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script>
 (function () {
   try {
-    var campaign = (new URLSearchParams(window.location.search).get('utm_campaign') || '').toLowerCase();
-    if (campaign === 'mulligan10golf') sessionStorage.setItem('mm_mulligan10_ad', '1');
+    var params = new URLSearchParams(window.location.search);
+    var campaign = (params.get('utm_campaign') || '').toLowerCase();
+    var medium = (params.get('utm_medium') || '').toLowerCase();
+    var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid'];
+    var stored = {};
+    try { stored = JSON.parse(sessionStorage.getItem('mm_attribution') || '{}') || {}; } catch (e) { stored = {}; }
+    keys.forEach(function (key) {
+      var value = params.get(key);
+      if (value) stored[key] = value;
+    });
+    sessionStorage.setItem('mm_attribution', JSON.stringify(stored));
+    if (campaign === 'mulligan10golf' || medium === 'cpc' || medium === 'paid_social') {
+      sessionStorage.setItem('mm_mulligan10_ad', '1');
+    }
     if (sessionStorage.getItem('mm_mulligan10_ad') === '1') document.documentElement.classList.add('mm-mulligan10-ad');
   } catch (err) {}
 })();
@@ -66,24 +104,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.hsptb.com">
 <link rel="preload" as="image" href="/img/golf-course-live-oaks.webp" fetchpriority="high">
-<link rel="stylesheet" href="/css/style.css?v=20261220">
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1090911046843241');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1090911046843241&ev=PageView&noscript=1"
-alt=""></noscript>
-<!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="/css/style.css?v=20261229">
 
 <script type="application/ld+json">
 {
@@ -520,13 +541,107 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <div id="booking-widget">
       <p class="mulligan10-callout booking-callout" hidden>Enter code MULLIGAN10 at checkout for 10% off 3+ night stays (blackout dates apply).</p>
+      <button type="button" class="btn btn-primary mulligan10-callout copy-code-btn" id="copy-mulligan10" hidden>Copy MULLIGAN10</button>
       <!-- Hospitable Direct booking widget -->
       <script
         src="https://cdn.hsptb.com/direct-booking-widget/widget-loader.prod.js"
         data-site-uuid="a2e50706-d6da-49d0-98ee-b052a887e2e3"
         data-property-id="1844610"
-        data-theme="multi">
+        data-theme="multi"
+        defer>
       </script>
+    </div>
+  </div>
+</section>
+
+<section class="spring-lead" id="spring-2027">
+  <div class="wrap spring-lead-grid">
+    <div>
+      <h2>Plan Your Spring 2027 Callawassie Island Golf Trip</h2>
+      <p class="lede organic-only">Tell us when you want to play in March, April, or May 2027 and we will email open dates and direct-booking details.</p>
+      <p class="lede mulligan10-callout" hidden>Tell us when you want to play in March, April, or May 2027 and we will email open dates plus your ad-exclusive 10% off code (MULLIGAN10 for 3+ night stays, blackout dates apply).</p>
+      <ul class="spring-benefits">
+        <li><strong>Golf and cart included for 2 named guests:</strong> Enjoy 1 complimentary round per day each on Callawassie Island's private 27-hole club course (course closed Mondays; tee times booked through the Pro Shop about 2 weeks ahead).</li>
+        <li><strong>Comfortable townhouse for 1 to 2 couples:</strong> 3-bedroom, 2-bath townhouse (one side of a duplex) overlooking the pond and 9th tee. Sleeps up to 6 guests, no pets.</li>
+        <li><strong>Trusted by past guests:</strong> Rated 4.94 from 35 reviews, with self check-in and direct local management by Assured Comfort Homes.</li>
+      </ul>
+      <p class="spring-note">See live rates for your dates. Base rate covers up to 4 guests; guests 5 and 6 are $20 each per night. Booking guest must be 25 or older.</p>
+    </div>
+    <div>
+      <form class="lead-form" id="spring-lead-form" action="/api/spring-lead" method="post" novalidate>
+        <div class="field">
+          <label for="lead-name">Name</label>
+          <input id="lead-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="lead-email">Email</label>
+            <input id="lead-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="lead-phone">Phone (optional)</label>
+            <input id="lead-phone" name="phone" type="tel" autocomplete="tel">
+          </div>
+        </div>
+        <div class="field">
+          <label for="lead-month">Preferred month</label>
+          <select id="lead-month" name="preferred_month" required>
+            <option value="">Select a month</option>
+            <option value="March 2027">March 2027</option>
+            <option value="April 2027">April 2027</option>
+            <option value="May 2027">May 2027</option>
+            <option value="Flexible (March to May 2027)">Flexible (March to May 2027)</option>
+          </select>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="lead-golfers">Number of golfers</label>
+            <select id="lead-golfers" name="golfers" required>
+              <option value="">Select</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4+">4+</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lead-guests">Number of guests</label>
+            <select id="lead-guests" name="guests" required>
+              <option value="">Select</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+            </select>
+          </div>
+        </div>
+        <input type="hidden" name="utm_source" value="">
+        <input type="hidden" name="utm_medium" value="">
+        <input type="hidden" name="utm_campaign" value="">
+        <input type="hidden" name="utm_content" value="">
+        <input type="hidden" name="utm_term" value="">
+        <input type="hidden" name="gclid" value="">
+        <input type="hidden" name="fbclid" value="">
+        <input type="hidden" name="ad_visitor" value="0">
+        <input type="hidden" name="page_url" value="">
+        <input type="hidden" name="form_ts" value="">
+        <div class="hp" aria-hidden="true">
+          <label for="lead-company">Company</label>
+          <input id="lead-company" name="company" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="lead-company-website">Company website</label>
+          <input id="lead-company-website" name="company_website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <button class="btn btn-primary" type="submit">Send Me Open Spring 2027 Dates</button>
+        <p class="form-status" id="spring-lead-status" role="status" aria-live="polite" hidden></p>
+      </form>
+      <div class="spring-thanks" id="spring-lead-thanks" hidden>
+        <p data-thanks="ad" hidden>Thanks! Check your inbox shortly for open Spring 2027 dates at Mornings &amp; Mulligans and instructions on how to book direct with code <strong>MULLIGAN10</strong> (10% off 3+ night stays, blackout dates apply). Quick planning note: Callawassie Island's private course is closed Mondays, and tee times are booked through the Pro Shop about 2 weeks ahead.</p>
+        <p data-thanks="general" hidden>Thanks! Check your inbox shortly for open Spring 2027 dates at Mornings &amp; Mulligans and direct-booking details. Quick planning note: Callawassie Island's private course is closed Mondays, and tee times are booked through the Pro Shop about 2 weeks ahead.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -601,7 +716,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 <a class="sticky-book" href="#booking-widget">Check Availability</a>
-<script src="/js/site.js?v=20261220"></script>
+<script src="/js/site.js?v=20261229"></script>
 <script>
 (function(){
   var lb = document.getElementById('lightbox');
